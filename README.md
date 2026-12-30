@@ -14,44 +14,55 @@ A [PortMaster](https://portmaster.games) port by [ROARPTHEGREAT](https://github.
 
 </div>
 
-## Screenshot
+## Screenshots
 
-<div align="center">
-  <img src="port/dxball/screenshot.png" alt="DX-Ball gameplay screenshot" width="520">
-</div>
+<table>
+  <tr>
+    <td width="50%"><a href="port/dxball/screenshot_menu.png"><img src="port/dxball/screenshot_menu.png" alt="DX-Ball main menu and power-ups" width="100%"></a></td>
+    <td width="50%"><a href="port/dxball/screenshot.png"><img src="port/dxball/screenshot.png" alt="DX-Ball Board 1 gameplay" width="100%"></a></td>
+  </tr>
+</table>
 
-## Features
+<sub>Cover and screenshots are rendered from the original DX-Ball v1.07 graphics by Michael P. Welch & Seumas McNally.</sub>
 
-- **100% Native ARM64 (`aarch64`) SDL2 binary** — zero Wine, Box86/Box64, Westonpack, or external PortMaster runtimes required (`GLIBC_2.17+`, `libSDL2-2.0.so.0` only).
-- **60 FPS hardware-paced presentation** with full particles, smooth Amiga palette fades, and zero CPU busy-wait spin.
-- **Crisp 640×480 4:3 default** (exact 1:1 vertical pixels on RG34XXSP 720×480) with live **L2 + R2** toggle to Fullscreen Stretch.
-- **Built-in 48-voice multi-timbral General MIDI synthesizer** for all 6 original `.MDS` music tracks + stereo-panned `.WAV` sound effects at native 48 kHz / 44.1 kHz ALSA output.
-- **Full handheld controller support** across every screen: Splash, Main Menu, Gameplay, Pause, Arcade High-Score Name Entry, and the Secret Level Editor.
+## About
+
+A native ARM64 (`aarch64`) SDL2 PortMaster port of **DX-Ball v1.07 (1996)** — 50 boards, 18 power-ups, 60 FPS hardware-paced animation, full particles, smooth Amiga palette fades, built-in 48-voice General MIDI music synthesis for all 6 `.MDS` tracks, stereo-panned `.WAV` sound effects, arcade high-score entry, and the secret level editor.
+
+Built on the byte-exact MIT C/C++ reconstruction ([N0zoM1z0/dx-ball](https://github.com/N0zoM1z0/dx-ball)) with a custom PortMaster handheld SDL2 backend. **Zero external runtimes** (no Wine, Box86/Box64, or Westonpack).
 
 ## Compatibility
 
-| Tested | Anbernic RG34XXSP (Modified Stock OS) |
+| Status | Details |
 |---|---|
-| Expected to work, not confirmed | other Anbernic H700 models and other 64-bit PortMaster handhelds (muOS, Knulli, ROCKNIX, ArkOS, AmberELEC, CrossMix) |
-| You need | Original **DX-Ball v1.07** Windows game files (`default.bds`, `*.pcx`, `*.sbk`, `*.wav`, `*.mds`) |
+| **Tested & Confirmed** | **Anbernic RG34XXSP** (Modified Stock OS, Mali-G31 fbdev 720×480 @ 60 FPS) |
+| **Expected to work** | Other Anbernic H700 models (RG35XXSP / H / Plus / 2024, RG40XX H / V, RG CubeXX, RG28XX) and other 64-bit PortMaster handhelds (muOS, Knulli, ROCKNIX, ArkOS, AmberELEC, JELOS, CrossMix) |
+| **Engine / Binary** | Native `dxball.aarch64` (`GLIBC_2.17+`, links only `libSDL2-2.0.so.0`, `libm`, `libc`) |
+| **PortMaster Runtime** | None required |
+| **You need** | Original **DX-Ball v1.07** Windows game data files (`default.bds`, `*.pcx`, `*.sbk`, `*.wav`, `*.mds`) |
 
 > [!IMPORTANT]
 > **No original DX-Ball game files are included.** Supply your own copy of DX-Ball v1.07 (originally released as freely distributable freeware in 1996 by Michael P. Welch).
 
+## Download
+
+Get **`dxball.zip`** from [Releases](../../releases/latest) (`v1.0.0`).
+
 ## Install
 
-1. Download `dxball.zip` from [Releases](../../releases/latest) (or copy the contents of [`port/`](port/)) and unzip it on your PC.
-2. Copy all data files from your **DX-Ball v1.07** installation (`default.bds`, `*.pcx`, `*.sbk`, `*.wav`, `*.mds`, and optionally `score.dat`) into `dxball/gamedata/`. Uppercase Windows filenames are automatically normalized on launch.
+1. Download `dxball.zip` from [Releases](../../releases/latest) and unzip it on your PC.
+2. Copy the data files from your **DX-Ball v1.07** installation (`default.bds`, `*.pcx`, `*.sbk`, `*.wav`, `*.mds`, and optionally `score.dat`) into `dxball/gamedata/`. Uppercase Windows filenames are automatically normalized on launch.
 3. Copy `DX-Ball.sh` and the `dxball` folder into your handheld's ports folder:
-   - `Roms/PORTS/` on Anbernic Modified Stock OS (optional box art: copy `Imgs/DX-Ball.png` to `Roms/PORTS/Imgs/`)
-   - `roms/ports/` on Knulli, ROCKNIX, ArkOS, and AmberELEC
-   - `ROMS/Ports/` on muOS
+   - **Anbernic Modified Stock OS:** `Roms/PORTS/` (optional box art: copy `Imgs/DX-Ball.png` to `Roms/PORTS/Imgs/`)
+   - **Knulli / ROCKNIX / ArkOS / AmberELEC:** `roms/ports/`
+   - **muOS:** `ROMS/Ports/`
 4. Launch **DX-Ball** from the Ports menu. **Select + Start** quits cleanly from anywhere.
 
-See the **[full port guide](port/dxball/dxball.md)** for optional config (`dxball.env`) and build instructions.
+See the **[full port guide](port/dxball/dxball.md)** for optional overrides (`dxball/dxball.env`, e.g., `DXBALL_STRETCH=1`).
 
 ## Controls
 
+### Gameplay & Menus
 | Action | Button |
 |---|---|
 | Move Paddle | **D-Pad Left / Right** or **Left Analog Stick** |
@@ -68,22 +79,30 @@ See the **[full port guide](port/dxball/dxball.md)** for optional config (`dxbal
 
 ### High-Score Name Entry
 - **D-Pad Up / Down:** Cycle character (`A–Z`, `0–9`, Space)
-- **A / D-Pad Right:** Confirm letter & advance
+- **A / D-Pad Right:** Confirm character & advance
 - **B / D-Pad Left:** Backspace
 - **X:** Toggle UPPER / lower case
-- **Start:** Save high score
+- **Start:** Save high score (`score.dat`)
+
+### Secret Level Editor (`Y` from Main Menu)
+- **D-Pad / Left Stick:** Move cursor
+- **A:** Place brick / pick tile from palette (hold **L1 + A** for continuous paint)
+- **B:** Erase brick
+- **R1 / L2:** Next / Previous board
+- **X / Y:** Save (`default.bds`) / Reload boards
+- **Select:** Return to Main Menu
 
 > [!TIP]
 > If it doesn't start, open an issue with your device, your firmware, and `dxball/log.txt`.
 
 ## Building from source
 
-The ARM64 binary (`port/dxball/dxball.aarch64`) is built from the MIT-licensed [N0zoM1z0/dx-ball](https://github.com/N0zoM1z0/dx-ball) C/C++ reconstruction plus the handheld SDL2 adapter in [`src_pm/`](src_pm/) using Zig (`aarch64-linux-gnu.2.17`) via [`build_dxball.py`](build_dxball.py) and validated with [`package_port.py`](package_port.py).
+`port/dxball/dxball.aarch64` is cross-compiled from [N0zoM1z0/dx-ball](https://github.com/N0zoM1z0/dx-ball) + [`src_pm/`](src_pm/) using Zig (`aarch64-linux-gnu.2.17`) via [`build_dxball.py`](build_dxball.py) and validated with [`package_port.py`](package_port.py).
 
 ## Credits and licences
 
-- **Michael P. Welch**, **Seumas McNally**, and **Sarah Welch** for the original **DX-Ball v1.07 (1996)**
-- [N0zoM1z0/dx-ball](https://github.com/N0zoM1z0/dx-ball) (MIT) for the byte-exact C/C++ source reconstruction, and [dublado](https://github.com/N0zoM1z0/dx-ball/pull/6) for the initial Linux SDL2 adapter
+- **Michael P. Welch**, **Seumas McNally**, and **Sarah Welch** for **DX-Ball v1.07 (1996)**
+- [N0zoM1z0/dx-ball](https://github.com/N0zoM1z0/dx-ball) (MIT) for the byte-exact C/C++ reconstruction, and [dublado](https://github.com/N0zoM1z0/dx-ball/pull/6) for the initial Linux SDL2 port
 - The [PortMaster](https://portmaster.games) team
 
 The PortMaster launcher, SDL2 handheld adapter, and build scripts are MIT ([LICENSE](LICENSE)). The upstream reconstruction license is included at [`port/dxball/LICENSE.N0zoM1z0.txt`](port/dxball/LICENSE.N0zoM1z0.txt).
