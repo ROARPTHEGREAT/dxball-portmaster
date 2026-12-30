@@ -1,0 +1,35 @@
+{
+  "version": 4,
+  "name": "dxball.zip",
+  "items": [
+    "DX-Ball.sh",
+    "dxball/"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "DX-Ball",
+    "porter": [
+      "ROARPTHEGREAT"
+    ],
+    "desc": "DX-Ball v1.07 (1996) by Michael P. Welch with 3D graphics by Seumas McNally \u2014 the classic Amiga-inspired breakout game featuring 50 boards, 18 power-ups, 60 FPS animation, full particle effects, built-in General MIDI music synthesizer, high-score entry, and the secret level editor.",
+    "desc_md": null,
+    "inst": "Copy the original DX-Ball v1.07 game files (default.bds, *.pcx, *.sbk, *.wav, *.mds) into ports/dxball/gamedata/ and launch DX-Ball.",
+    "inst_md": null,
+    "genres": [
+      "arcade",
+      "action"
+    ],
+    "image": {
+      "cover": "cover.png",
+      "screenshot": "screenshot.png"
+    },
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": "2.17"
+  }
+}

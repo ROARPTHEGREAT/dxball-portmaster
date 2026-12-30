@@ -1,0 +1,3 @@
+Copy the DX-Ball v1.07 files (default.bds, *.pcx, *.sbk, *.wav, *.mds)
+from your DX-Ball installation into this folder.
+Uppercase Windows filenames are automatically normalized on launch.

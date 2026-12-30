@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./DX-Ball.sh</path>
+    <name>DX-Ball</name>
+    <desc>DX-Ball v1.07 (1996) by Michael P. Welch — the classic Amiga-inspired breakout game featuring 50 boards, 18 power-ups, 60 FPS animation, full particles, built-in General MIDI synth music, and the secret level editor.</desc>
+    <releasedate>19961031T000000</releasedate>
+    <developer>Michael P. Welch</developer>
+    <publisher>Michael P. Welch</publisher>
+    <genre>Arcade</genre>
+    <image>./dxball/cover.png</image>
+  </game>
+</gameList>

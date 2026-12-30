@@ -1,0 +1,26 @@
+# never commit copyrighted DX-Ball game files, saves, logs, or build artifacts
+*.pcx
+*.PCX
+*.sbk
+*.SBK
+*.wav
+*.WAV
+*.mds
+*.MDS
+*.bds
+*.BDS
+*.dat
+*.DAT
+*.exe
+*.EXE
+*.dll
+*.zip
+__pycache__/
+log.txt
+log.prev.txt
+build/
+_original/
+_toolchain/
+_upstream/
+port/dxball/gamedata/*
+!port/dxball/gamedata/*.txt
